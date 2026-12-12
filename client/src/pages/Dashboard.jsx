@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  getApplications, getStats, updateStatus, deleteApplication, getErrorMessage
+  getApplications, getStats, createApplication, updateApplication,
+  updateStatus, deleteApplication, getErrorMessage
 } from '../api/applications';
 import StatsBar from '../components/StatsBar';
 import ApplicationCard from '../components/ApplicationCard';
+import ApplicationForm from '../components/ApplicationForm';
 
 const STATUSES = ['Applied', 'Interview', 'Offer', 'Rejected'];
 
@@ -14,6 +16,8 @@ export default function Dashboard() {
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [showForm, setShowForm] = useState(false);
+  const [editing, setEditing] = useState(null);
 
   const load = useCallback(async () => {
     try {
@@ -31,11 +35,40 @@ export default function Dashboard() {
     }
   }, [statusFilter, search]);
 
-  // Wait 300ms after typing stops before calling the API
   useEffect(() => {
     const timer = setTimeout(load, 300);
     return () => clearTimeout(timer);
   }, [load]);
+
+  const openAdd = () => {
+    setEditing(null);
+    setShowForm(true);
+  };
+
+  const openEdit = (application) => {
+    setEditing(application);
+    setShowForm(true);
+  };
+
+  const closeForm = () => {
+    setShowForm(false);
+    setEditing(null);
+  };
+
+  // Throws a readable Error so the form can display it
+  const handleSave = async (data) => {
+    try {
+      if (editing) {
+        await updateApplication(editing._id, data);
+      } else {
+        await createApplication(data);
+      }
+    } catch (err) {
+      throw new Error(getErrorMessage(err));
+    }
+    closeForm();
+    load();
+  };
 
   const handleStatusChange = async (id, status) => {
     try {
@@ -58,7 +91,10 @@ export default function Dashboard() {
 
   return (
     <main className="container">
-      <h1>Job Application Tracker</h1>
+      <div className="page-header">
+        <h1>Job Application Tracker</h1>
+        <button className="btn-primary" onClick={openAdd}>+ Add application</button>
+      </div>
 
       <StatsBar stats={stats} />
 
@@ -80,7 +116,7 @@ export default function Dashboard() {
       {error && <p className="error">{error}</p>}
       {loading && <p>Loading...</p>}
       {!loading && !error && applications.length === 0 && (
-        <p className="empty">No applications found.</p>
+        <p className="empty">No applications found. Click "Add application" to create one.</p>
       )}
 
       <div className="grid">
@@ -89,10 +125,15 @@ export default function Dashboard() {
             key={app._id}
             application={app}
             onStatusChange={handleStatusChange}
+            onEdit={openEdit}
             onDelete={handleDelete}
           />
         ))}
       </div>
+
+      {showForm && (
+        <ApplicationForm application={editing} onSubmit={handleSave} onCancel={closeForm} />
+      )}
     </main>
   );
 }

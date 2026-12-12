@@ -3,9 +3,7 @@ const STATUSES = ['Applied', 'Interview', 'Offer', 'Rejected'];
 const formatDate = (value) =>
   value ? new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
-export default function ApplicationCard({ application, onStatusChange, onDelete }) {
-  const { _id, company, role, status, location, jobLink, salary, appliedDate, followUpDate, notes } = application;
-
+export default function ApplicationCard({ application, onStatusChange, onEdit, onDelete }) {  const { _id, company, role, status, location, jobLink, salary, appliedDate, followUpDate, notes } = application;
   return (
     <div className="card">
       <div className="card-header">
@@ -18,8 +16,7 @@ export default function ApplicationCard({ application, onStatusChange, onDelete 
 
       <ul className="details">
         {location && <li>Location: {location}</li>}
-        {salary !== undefined && <li>Salary: {salary.toLocaleString('en-IN')}</li>}
-        <li>Applied: {formatDate(appliedDate)}</li>
+        {salary != null && <li>Salary: {Number(salary).toLocaleString('en-IN')}</li>}        <li>Applied: {formatDate(appliedDate)}</li>
         {followUpDate && <li>Follow up: {formatDate(followUpDate)}</li>}
         {jobLink && (
           <li>
@@ -36,8 +33,18 @@ export default function ApplicationCard({ application, onStatusChange, onDelete 
             <option key={s} value={s}>{s}</option>
           ))}
         </select>
-        <button className="btn-danger" onClick={() => onDelete(_id)}>Delete</button>
-      </div>
+        <div className="card-actions">
+        <select value={status} onChange={(e) => onStatusChange(_id, e.target.value)}>
+            {STATUSES.map((s) => (
+            <option key={s} value={s}>{s}</option>
+            ))}
+        </select>
+        <div className="button-group">
+            <button className="btn-secondary" onClick={() => onEdit(application)}>Edit</button>
+            <button className="btn-danger" onClick={() => onDelete(_id)}>Delete</button>
+        </div>
+        </div>      
+        </div>
     </div>
   );
 }
