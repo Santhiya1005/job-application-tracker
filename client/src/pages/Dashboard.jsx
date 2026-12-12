@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useRef } from 'react';
 import {
   getApplications, getStats, createApplication, updateApplication,
   updateStatus, deleteApplication, getErrorMessage
@@ -18,19 +18,24 @@ export default function Dashboard() {
   const [error, setError] = useState('');
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState(null);
+  const requestId = useRef(0);
 
   const load = useCallback(async () => {
+    const currentRequestId = ++requestId.current;
     try {
       setError('');
       const [apps, statsData] = await Promise.all([
         getApplications({ status: statusFilter || undefined, search: search || undefined }),
         getStats()
       ]);
+      if (requestId.current !== currentRequestId) return;
       setApplications(apps);
       setStats(statsData);
     } catch (err) {
+      if (requestId.current !== currentRequestId) return;
       setError(getErrorMessage(err));
     } finally {
+      if (requestId.current !== currentRequestId) return;
       setLoading(false);
     }
   }, [statusFilter, search]);

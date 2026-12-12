@@ -17,6 +17,8 @@ input, select { padding: 8px 10px; border: 1px solid #cbd2d9; border-radius: 6px
 .card-header { display: flex; justify-content: space-between; gap: 8px; }
 .card h3 { margin: 0; }
 .company { margin: 4px 0 0; color: #52606d; }
+.card-badges { display: flex; gap: 8px; align-items: center; }
+.badge-overdue { background: #eb5757; }
 .details { list-style: none; padding: 0; margin: 12px 0; font-size: 0.9rem; }
 .details li { margin-bottom: 4px; }
 .notes { font-size: 0.9rem; background: #f4f6f9; padding: 8px; border-radius: 6px; }

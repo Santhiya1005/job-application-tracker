@@ -4,6 +4,16 @@ const formatDate = (value) =>
   value ? new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
 export default function ApplicationCard({ application, onStatusChange, onEdit, onDelete }) {  const { _id, company, role, status, location, jobLink, salary, appliedDate, followUpDate, notes } = application;
+  const followUp = followUpDate ? new Date(followUpDate) : null;
+  const today = new Date();
+  if (followUp) followUp.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
+  const isOverdue = Boolean(
+    followUp &&
+    !Number.isNaN(followUp.getTime()) &&
+    (status === 'Applied' || status === 'Interview') &&
+    followUp < today
+  );
   return (
     <div className="card">
       <div className="card-header">
@@ -11,7 +21,10 @@ export default function ApplicationCard({ application, onStatusChange, onEdit, o
           <h3>{role}</h3>
           <p className="company">{company}</p>
         </div>
-        <span className={`badge status-${status.toLowerCase()}`}>{status}</span>
+        <div className="card-badges">
+          <span className={`badge status-${status.toLowerCase()}`}>{status}</span>
+          {isOverdue && <span className="badge badge-overdue">Overdue</span>}
+        </div>
       </div>
 
       <ul className="details">
