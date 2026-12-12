@@ -28,11 +28,7 @@ export default function ApplicationCard({ application, onStatusChange, onEdit, o
       {notes && <p className="notes">{notes}</p>}
 
       <div className="card-actions">
-        <select value={status} onChange={(e) => onStatusChange(_id, e.target.value)}>
-          {STATUSES.map((s) => (
-            <option key={s} value={s}>{s}</option>
-          ))}
-        </select>
+        
         <div className="card-actions">
         <select value={status} onChange={(e) => onStatusChange(_id, e.target.value)}>
             {STATUSES.map((s) => (
