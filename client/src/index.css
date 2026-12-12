@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f9; color: #1f2933; }
+.container { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+h1 { margin-bottom: 16px; }
+
+.stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.stat { flex: 1; min-width: 100px; background: #fff; border-radius: 8px; padding: 12px; text-align: center; border-top: 4px solid #9aa5b1; }
+.stat-number { display: block; font-size: 1.6rem; font-weight: 700; }
+.stat-label { font-size: 0.85rem; color: #52606d; }
+
+.toolbar { display: flex; gap: 12px; margin-bottom: 20px; }
+.toolbar input { flex: 1; }
+input, select { padding: 8px 10px; border: 1px solid #cbd2d9; border-radius: 6px; font-size: 0.95rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.card { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+.card-header { display: flex; justify-content: space-between; gap: 8px; }
+.card h3 { margin: 0; }
+.company { margin: 4px 0 0; color: #52606d; }
+.details { list-style: none; padding: 0; margin: 12px 0; font-size: 0.9rem; }
+.details li { margin-bottom: 4px; }
+.notes { font-size: 0.9rem; background: #f4f6f9; padding: 8px; border-radius: 6px; }
+.card-actions { display: flex; justify-content: space-between; margin-top: 12px; }
+
+.badge { height: fit-content; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; color: #fff; }
+.status-applied { background: #2f80ed; }
+.status-interview { background: #f2994a; }
+.status-offer { background: #27ae60; }
+.status-rejected { background: #eb5757; }
+.stat.status-applied, .stat.status-interview, .stat.status-offer, .stat.status-rejected { background: #fff; }
+.stat.status-applied { border-top-color: #2f80ed; }
+.stat.status-interview { border-top-color: #f2994a; }
+.stat.status-offer { border-top-color: #27ae60; }
+.stat.status-rejected { border-top-color: #eb5757; }
+
+button { cursor: pointer; padding: 8px 14px; border: none; border-radius: 6px; font-size: 0.9rem; }
+.btn-danger { background: #eb5757; color: #fff; }
+.error { background: #fdecea; color: #b71c1c; padding: 10px; border-radius: 6px; }
+.empty { color: #52606d; text-align: center; padding: 40px 0; }
