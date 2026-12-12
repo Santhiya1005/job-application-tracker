@@ -1,3 +1,5 @@
+const applicationRoutes = require('./routes/applicationRoutes');
+const { notFound, errorHandler } = require('./middleware/errorHandler');
 const dns = require('dns');
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 require('dotenv').config();
@@ -13,7 +15,9 @@ app.use(express.json());
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
-
+app.use('/api/applications', applicationRoutes);
+app.use(notFound);
+app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 

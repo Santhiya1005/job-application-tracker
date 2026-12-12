@@ -15,7 +15,15 @@ const applicationSchema = new mongoose.Schema(
     },
     salary: { type: Number, min: [0, 'Salary cannot be negative'] },
     appliedDate: { type: Date, required: true, default: Date.now },
-    followUpDate: { type: Date },
+    followUpDate: {
+  type: Date,
+  validate: {
+    validator: function (value) {
+      return !value || !this.appliedDate || value >= this.appliedDate;
+    },
+    message: 'Follow-up date cannot be before the applied date'
+  }
+},
     notes: { type: String, maxlength: [500, 'Notes cannot exceed 500 characters'] }
   },
   { timestamps: true }

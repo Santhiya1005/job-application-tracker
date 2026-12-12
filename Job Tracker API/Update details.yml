@@ -1,0 +1,19 @@
+info:
+  name: Update details
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: http://localhost:5000/api/applications/6b1d4a492ea4cfebc50a6919
+  body:
+    type: json
+    data: '{"notes":"Applied via email"}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
