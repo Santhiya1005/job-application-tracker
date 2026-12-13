@@ -48,6 +48,38 @@ describe('POST /api/applications', () => {
       .send({ ...valid, appliedDate: '2026-12-10', followUpDate: '2026-12-01' });
     expect(res.status).toBe(400);
   });
+
+  it('accepts a salary of 0', async () => {
+    const res = await request(app)
+      .post('/api/applications')
+      .send({ ...valid, salary: 0 });
+    expect(res.status).toBe(201);
+    expect(res.body.salary).toBe(0);
+  });
+
+  it('accepts notes of exactly 500 characters', async () => {
+    const res = await request(app)
+      .post('/api/applications')
+      .send({ ...valid, notes: 'a'.repeat(500) });
+    expect(res.status).toBe(201);
+    expect(res.body.notes).toHaveLength(500);
+  });
+
+  it('rejects notes of 501 characters', async () => {
+    const res = await request(app)
+      .post('/api/applications')
+      .send({ ...valid, notes: 'a'.repeat(501) });
+    expect(res.status).toBe(400);
+    expect(res.body.errors).toBeDefined();
+    expect(res.body.errors.some((e) => e.includes('Notes cannot exceed'))).toBe(true);
+  });
+
+  it('accepts a follow-up date equal to the applied date', async () => {
+    const res = await request(app)
+      .post('/api/applications')
+      .send({ ...valid, appliedDate: '2026-12-10', followUpDate: '2026-12-10' });
+    expect(res.status).toBe(201);
+  });
 });
 
 describe('GET /api/applications', () => {
