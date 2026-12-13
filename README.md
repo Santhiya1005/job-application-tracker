@@ -164,4 +164,3 @@ broken editing. I read every change before approving it and tested each one myse
    - **How it helped:** It added four tests and explained the schema rule behind each.
    - **What I verified:** I read each test and ran `npm test` myself. All 19 tests pass.
    - **Outcome:** Kept.
-4. **Boundary tests** <same four points>
