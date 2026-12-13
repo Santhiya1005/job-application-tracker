@@ -102,10 +102,8 @@ plus error cases (invalid IDs, validation failures, invalid status) and boundary
 `Job Tracker API` folder and open with the Bruno extension.
 
 ## Screenshots
-![Dashboard](screenshots/dashboard.png)
-![Add form](screenshots/add-form.png)
-![Validation error](screenshots/validation-error.png)
-![Tests passing](screenshots/tests-passing.png)
+![Dashboard] <img width="1917" height="972" alt="image" src="https://github.com/user-attachments/assets/4aeadfae-bc31-4c4c-8a08-eddf8f66d473" />
+![Add form]<img width="1912" height="965" alt="image" src="https://github.com/user-attachments/assets/69c2ec7d-2a0d-4ef8-95bd-1fbb3494b1c0" />
 
 ## Bugs Found and Fixed
 - **Blank page after saving without a salary:** the form sent `salary: null` and the card
